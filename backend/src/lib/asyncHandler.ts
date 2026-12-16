@@ -1,0 +1,11 @@
+import type { NextFunction, Request, RequestHandler, Response } from "express";
+
+// Express 4 does not catch a rejected promise from an async route.
+// This wrapper forwards that error to the error middleware in app.ts.
+export function asyncHandler(
+  handler: (req: Request, res: Response, next: NextFunction) => Promise<unknown>,
+): RequestHandler {
+  return (req, res, next) => {
+    handler(req, res, next).catch(next);
+  };
+}

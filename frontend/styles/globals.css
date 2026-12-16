@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --color-paper: #f3eee6;
+  --color-card: #ffffff;
+  --color-ink: #121417;
+  --color-muted: #5c6570;
+  --color-line: #e4d9cc;
+  --color-blue: #1a4fd6;
+  --color-blue-dark: #1239a8;
+  --color-blue-soft: #e8eefc;
+  --color-danger: #9f2d2d;
+  --color-danger-soft: #fdecea;
+  --shadow-card: 0 1px 2px rgb(18 20 23 / 0.04), 0 16px 40px rgb(26 79 214 / 0.07);
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgb(255 255 255 / 0.9), transparent 46%),
+      radial-gradient(ellipse at 100% 0%, rgb(26 79 214 / 0.08), transparent 42%),
+      linear-gradient(180deg, #f7f4ee 0%, #efe6da 100%);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2 text-base text-ink outline-none transition duration-200 placeholder:text-muted/70 focus:border-blue focus:ring-2 focus:ring-blue/20;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-blue px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:bg-blue-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink transition duration-200 hover:border-blue/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-full bg-danger px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-danger/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .error-text {
+    @apply mt-1 text-sm text-danger;
+  }
+
+  .page-in {
+    animation: page-in 420ms ease backwards;
+  }
+
+  .rise-in {
+    animation: rise-in 460ms ease backwards;
+  }
+
+  .lift {
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease,
+      border-color 220ms ease;
+  }
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgb(26 79 214 / 0.28);
+}
+
+.lift:hover {
+  transform: translateY(-3px);
+  border-color: rgb(26 79 214 / 0.35);
+  box-shadow: 0 16px 36px rgb(26 79 214 / 0.12);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in,
+  .rise-in,
+  .lift,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    animation: none;
+    transition: none;
+  }
+
+  .btn-primary:hover:not(:disabled),
+  .lift:hover {
+    transform: none;
+  }
+}
